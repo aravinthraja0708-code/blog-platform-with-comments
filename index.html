@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple community blog platform where people can write posts and share comments.">
+  <title>InkWell — Community Blog</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">i</span> InkWell</a>
+  <nav><a href="#home">Explore</a><a href="#write" id="navWrite">Write</a></nav>
+  <div class="account" id="accountArea"><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-dark" id="registerOpen">Join free</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy"><span class="eyebrow">A PLACE FOR IDEAS</span><h1>Stories worth<br><em>sharing.</em></h1>
+    <p>Read thoughtful posts, share what you know, and join the conversation.</p>
+    <a class="btn btn-dark hero-btn" href="#posts">Explore stories <span>↗</span></a>
+  </div>
+  <div class="hero-art"><div class="art-circle"></div><div class="art-card"><span class="art-tag">THE DAILY NOTE</span><div class="art-lines"></div><div class="art-lines short"></div><div class="art-lines"></div><div class="art-sign">Write. Share. Connect.</div></div><span class="art-star">✳</span></div>
+</section>
+<section class="content-section" id="posts">
+  <div class="section-head"><div><span class="eyebrow">COMMUNITY JOURNAL</span><h2>Latest stories</h2></div>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search stories..." aria-label="Search stories"></div>
+  </div>
+  <div id="postList" class="post-grid"><p class="muted">Loading stories...</p></div>
+</section>
+<section class="write-section" id="write">
+  <div><span class="eyebrow">YOUR VOICE MATTERS</span><h2>Have a story<br>to tell?</h2><p>Create a post and invite others into the conversation.</p></div>
+  <button class="btn btn-light" id="startWriting">Start writing <span>↗</span></button>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">i</span> InkWell</a><span>Made for curious minds. © 2026 InkWell</span></footer>
+
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" data-close="authModal">×</button><span class="eyebrow">WELCOME TO INKWELL</span><h2 id="authTitle">Log in</h2><form id="authForm">
+  <div id="usernameField" class="hidden"><label>Username</label><input id="username" maxlength="30" autocomplete="username"></div>
+  <label>Email</label><input id="email" type="email" required autocomplete="email">
+  <label>Password</label><input id="password" type="password" minlength="6" required autocomplete="current-password">
+  <button class="btn btn-dark full" id="authSubmit">Log in</button><p class="form-note" id="authSwitch">New here? <button type="button" class="text-button" id="switchAuth">Create an account</button></p>
+  <p class="error" id="authError"></p></form></div></div>
+
+<div class="modal hidden" id="editorModal"><div class="modal-card editor-card"><button class="close" data-close="editorModal">×</button><span class="eyebrow">PUBLISH YOUR THOUGHTS</span><h2 id="editorTitle">Create a story</h2><form id="postForm"><label>Story title</label><input id="postTitle" maxlength="120" required placeholder="Give your story a title"><label>Your story</label><textarea id="postContent" rows="9" maxlength="20000" required placeholder="Start writing here..."></textarea><button class="btn btn-dark full">Publish story</button><p class="error" id="postError"></p></form></div></div>
+
+<div class="modal hidden" id="detailModal"><div class="modal-card detail-card"><button class="close" data-close="detailModal">×</button><div id="detailContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
